@@ -67,7 +67,7 @@ const HEADER_PADDING = "1.5rem 2rem";   // space around the header (top/bottom, 
 
     @media (max-width: 700px) {
       .site-header { padding: 0.9rem 1rem; gap: 0.8rem; }
-      .site-title { font-size: 1.8rem !important; }
+      .site-title { font-size: 1.8rem; !important; }
       .site-contact { font-size: 1rem; padding: 0.3rem 0.7rem; }
       .mobile-break { display: block; }
     }
