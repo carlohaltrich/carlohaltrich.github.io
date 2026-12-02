@@ -6,10 +6,6 @@
 <title>Content</title>
 <link rel="stylesheet" href="https://use.typekit.net/ori8xil.css">
 <style>
-  .collage .ph img {
-  object-position: var(--img-x, 50%) var(--img-y, 50%);
-}
-
   /* ---------- SETTINGS: edit these ---------- */
   :root {
     --block-h: 95vh;          /* height of every block; under 100vh so neighbours peek in */
@@ -43,40 +39,29 @@
   }
 
   /* Overlaid text buttons + video lightbox */
- .vid-btn {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
-  padding: 1rem 2.25rem; border: 2px solid transparent; background: transparent; color: #fff;
-  font: inherit; font-size: 2.5rem; letter-spacing: 0.04em; white-space: nowrap; cursor: pointer;
-  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.vid-btn:hover, .vid-btn:focus-visible {
-  border-color: #fff; background: #fff; color: #111; outline: none; text-decoration: none;
-}
-.vid-btn::after {
-  content: attr(data-sub);
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translate(-50%, -100%);
-  z-index: -1;                 /* starts hidden behind the button */
-  margin-top: 0.75rem;
-  color: #fff;                 /* set explicitly so it stays white when the button turns white */
-  font-size: 1.4rem;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.vid-btn:hover::after,
-.vid-btn:focus-visible::after {
-  transform: translate(-50%, 0);   /* slides down out from under the button */
-  opacity: 1;
-}
+  .vid-btn {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
+    padding: 1rem 2.25rem; border: 2px solid transparent; background: transparent; color: #fff;
+    font: inherit; font-size: 2.5rem; letter-spacing: 0.04em; white-space: nowrap; cursor: pointer;
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .vid-btn:hover, .vid-btn:focus-visible {
+    border-color: #fff; background: #fff; color: #111; outline: none; text-decoration: none;
+  }
+  .vid-btn::after {
+    content: attr(data-sub);
+    position: absolute; top: 100%; left: 50%; transform: translate(-50%, -100%);
+    z-index: -1;                 /* starts hidden behind the button */
+    margin-top: 0.75rem; color: #fff;   /* set explicitly so it stays white when the button turns white */
+    font-size: 1.4rem; letter-spacing: 0.04em; white-space: nowrap; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    opacity: 0; pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .vid-btn:hover::after, .vid-btn:focus-visible::after {
+    transform: translate(-50%, 0);   /* slides down out from under the button */
+    opacity: 1;
+  }
 
   .lightbox { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, var(--lightbox-dim)); }
   .lightbox[hidden] { display: none; }
@@ -161,10 +146,11 @@
   .ui-nav .row .on { color: #fff; }
   .ui-nav .plus { width: 11.5cqw; height: 7.6cqw; border-radius: 2cqw; background: #fff; box-shadow: -1cqw 0 #25f4ee, 1cqw 0 #fe2c55; }
 
-  /* Block type: photo collage (6 x 6 grid, no gaps) */
+  /* Block type: photo collage (7 x 6 grid, no gaps) */
   .collage { height: var(--collage-h); display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(6, 1fr); }
   /* Collage editor (only active at content.html?edit) */
   .collage .ph { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .collage .ph img { object-position: var(--img-x, 50%) var(--img-y, 50%); }
   .collage.editing .ph { cursor: grab; outline: 2px solid #fff; outline-offset: -2px; touch-action: none; user-select: none; }
   .collage.editing .ph.drag { z-index: 5; opacity: 0.85; cursor: grabbing; }
   .collage .grip { display: none; position: absolute; right: 0; bottom: 0; width: 1.8rem; height: 1.8rem; background: #fff; cursor: nwse-resize; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
@@ -175,7 +161,38 @@
   .editbar { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 3000; display: flex; align-items: center; gap: 0.9rem; padding: 0.7rem 1rem; border-radius: 0.7rem; background: rgba(22, 22, 26, 0.96); color: #fff; font: 0.9rem "Helvetica Neue", Helvetica, Arial, sans-serif; box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5); }
   .editbar button { padding: 0.4rem 0.9rem; border: 1px solid #fff; border-radius: 0.4rem; background: none; color: #fff; font: inherit; cursor: pointer; }
   .editbar button:hover { background: #fff; color: #111; }
-  
+  /* ---------- MOBILE (phones, up to 768px wide) ---------- */
+  .slider { touch-action: pan-y; }
+  @media (hover: none) {   /* touch screens: no hover, so show the subtitle and skip the white fill */
+    .vid-btn:hover, .vid-btn:focus-visible { background: transparent; color: #fff; border-color: transparent; text-decoration: underline; }
+    .vid-btn::after, .vid-btn:hover::after { opacity: 1; transform: translate(-50%, 0); }
+    .arrow:hover { background: rgba(0, 0, 0, 0.35); color: #fff; }
+  }
+  @media (max-width: 768px) {
+    :root { --block-h: 78svh; --slide-w: 88cqw; --phone-gap: 6vw; }
+    .block::before { left: 1rem; bottom: 1rem; font-size: 1.15rem; }
+    .vid-btn { width: max-content; max-width: 82%; padding: 0.7rem 1.2rem; font-size: 1.5rem; white-space: normal; text-align: center; }
+    .vid-btn::after { font-size: 0.95rem; }
+
+    .split { flex-direction: column; }                       /* block 1: videos stacked */
+    .split > div { flex: 1 1 50%; min-height: 0; }
+
+    .arrow { width: 2.6rem; height: 2.6rem; font-size: 1.4rem; }
+    .arrow.prev { left: 0.6rem; }
+    .arrow.next { right: 0.6rem; }
+
+    .phones { justify-content: flex-start; padding: 0 14vw; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .phones::-webkit-scrollbar { display: none; }
+    .phone { flex: none; scroll-snap-align: center; }       /* phones swipe sideways */
+
+    .collage { height: auto; grid-template-columns: repeat(2, 1fr); grid-template-rows: none; grid-auto-rows: 62vw; grid-auto-flow: dense; }
+    .collage .ph { grid-area: auto !important; }
+    .collage .ph:nth-child(3n+1), .collage .ph:last-child { grid-column: span 2 !important; }
+
+    .lb-frame { width: min(96vw, calc(80svh * var(--lb-num, 1.7778))); }
+    .lb-controls { gap: 0.6rem; padding: 2rem 0.7rem 0.6rem; }
+    .lb-close { top: 0.4rem; right: 0.9rem; }
+  }
 </style>
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.1/dist/lenis.css">
 </head>
@@ -265,8 +282,8 @@
     <button class="arrow next" aria-label="Next">&#8250;</button>
   </section>
 
-  <!-- 5. Slideshow block (2 projects, no loop) -->
-  <section class="block slider" data-category="localised ads" data-loop="false">
+  <!-- 5. Slideshow block (2 projects, no loop; data-flush-end makes the last slide sit flush against the right edge) -->
+  <section class="block slider" data-category="localised ads" data-loop="false" data-flush-end>
     <div class="track">
       <div class="slide">
         <video muted loop playsinline preload="metadata" src="videos/content/b4-1.mp4#t=0.1"></video>
@@ -281,7 +298,7 @@
     <button class="arrow next" aria-label="Next">&#8250;</button>
   </section>
 
-  <!-- 6. Photo collage block (7 photos, fills the grid exactly) -->
+  <!-- 6. Photo collage block (8 photos, fills the 7 x 6 grid exactly) -->
   <section class="block collage" data-category="product photography">
     <div class="ph" style="grid-area: 1 / 5 / 3 / 8; --img-x: 45.04824181435978%; --img-y: 50.914722402019585%"><img src="photos/p1.jpg" alt=""></div>
     <div class="ph" style="grid-area: 5 / 1 / 7 / 3; --img-x: 90.28723740552347%; --img-y: 50%"><img src="photos/p2.jpg" alt=""></div>
@@ -367,9 +384,8 @@
           const prev = el.dataset.off === undefined ? off : +el.dataset.off;
           const noAnim = instant || Math.abs(off - prev) > 1;   // a slide wrapping round jumps instead of sliding across
           if (noAnim) el.style.transition = 'none';
-         const shift = s.dataset.category === 'category 5' && i === 1 ? 7 : 0;
-el.style.transform = 'translateX(calc(' + (off * 100) + '% + ' + shift + 'cqw))';
-
+          const flush = s.hasAttribute('data-flush-end') && i === len - 1;   // last slide sits flush against the right edge
+          el.style.transform = 'translateX(calc(' + (off * 100) + '% + ' + (flush ? '(100cqw - var(--slide-w))' : '0cqw') + '))';
           el.dataset.off = off;
           if (noAnim) { void el.offsetWidth; el.style.transition = ''; }
           el.classList.toggle('active', k === i);
@@ -381,6 +397,14 @@ el.style.transform = 'translateX(calc(' + (off * 100) + '% + ' + shift + 'cqw))'
       s.querySelector('.prev').addEventListener('click', () => show(i - 1));
       s.querySelector('.next').addEventListener('click', () => show(i + 1));
       slides.forEach((el, k) => el.addEventListener('click', () => { if (k !== i) show(k); }));
+      let sx = null, sy = null;   // swipe left/right to change slide
+      s.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      s.addEventListener('touchend', e => {
+        if (sx === null) return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(i + (dx < 0 ? 1 : -1));
+      }, { passive: true });
       show(0, true);
     });
 
@@ -518,7 +542,7 @@ el.style.transform = 'translateX(calc(' + (off * 100) + '% + ' + shift + 'cqw))'
             frameBox.style.setProperty('--lb-num', v.videoWidth / v.videoHeight);
             frameBox.style.setProperty('--lb-ratio', v.videoWidth + ' / ' + v.videoHeight);
           }
-        });        
+        });
         player = videoAdapter(v);
         ready = true;
         ['play', 'pause', 'volumechange', 'loadedmetadata', 'ended'].forEach(ev =>
@@ -541,6 +565,7 @@ el.style.transform = 'translateX(calc(' + (off * 100) + '% + ' + shift + 'cqw))'
       }
 
       lb.classList.add('custom');
+      frameBox.style.removeProperty('--lb-num'); frameBox.style.removeProperty('--lb-ratio');
       shareLink = pageLink || 'https://youtu.be/' + id;
       ready = false;
       el.seek.value = 0; el.cur.textContent = '0:00'; el.dur.textContent = '0:00';
@@ -568,6 +593,7 @@ el.style.transform = 'translateX(calc(' + (off * 100) + '% + ' + shift + 'cqw))'
       if (player) { try { player.destroy(); } catch (e) {} player = null; }
       frameBox.querySelectorAll('#yt-slot, iframe').forEach(n => n.remove());
       lb.classList.remove('custom');
+      frameBox.style.removeProperty('--lb-num'); frameBox.style.removeProperty('--lb-ratio');
       document.body.style.overflow = '';
       if (lenis) lenis.start();
     }
@@ -627,222 +653,148 @@ el.style.transform = 'translateX(calc(' + (off * 100) + '% + ' + shift + 'cqw))'
     });
 
     // ---- Collage layout editor: open content.html?edit to move and resize photos ----
-(function () {
-  const grid = document.querySelector('.collage');
-  if (!grid || !/[?&]edit\b/.test(location.search)) return;
-  const COLS = 7, ROWS = 6;
-  const photos = [...grid.querySelectorAll('.ph')];
-  const KEY = 'collageLayout:' + location.pathname;
+    (function () {
+      const grid = document.querySelector('.collage');
+      if (!grid || !/[?&]edit\b/.test(location.search)) return;
+      const COLS = 7, ROWS = 6;
+      const photos = [...grid.querySelectorAll('.ph')];
+      const KEY = 'collageLayout:' + location.pathname;
 
-  const bar = document.createElement('div');
-  bar.className = 'editbar';
-  bar.innerHTML = '<span>Drag a photo to move its frame; drag its corner to resize. Hold Alt/Option and drag a photo to reposition its crop.</span><b class="st"></b>' +
-    '<button data-a="copy">Copy layout</button><button data-a="reset">Reset</button><button data-a="exit">Exit</button>';
-  document.body.appendChild(bar);
-  const stat = bar.querySelector('.st');
+      const bar = document.createElement('div');
+      bar.className = 'editbar';
+      bar.innerHTML = '<span>Drag a photo to move its frame; drag its corner to resize. Hold Alt/Option and drag a photo to reposition its crop.</span><b class="st"></b>' +
+        '<button data-a="copy">Copy layout</button><button data-a="reset">Reset</button><button data-a="exit">Exit</button>';
+      document.body.appendChild(bar);
+      const stat = bar.querySelector('.st');
 
-  const apply = (el, s) => {
-    el.style.gridArea = s.r + ' / ' + s.c + ' / ' + (s.r + s.rs) + ' / ' + (s.c + s.cs);
-    el.style.setProperty('--img-x', s.x + '%');
-    el.style.setProperty('--img-y', s.y + '%');
-  };
-
-  const state = photos.map(el => {
-    const m = el.style.gridArea.split('/').map(n => parseInt(n, 10));
-    return { r: m[0], c: m[1], rs: m[2] - m[0], cs: m[3] - m[1], x: parseFloat(el.style.getPropertyValue('--img-x')) || 50,
-y: parseFloat(el.style.getPropertyValue('--img-y')) || 50
-};
-  });
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY));
-    if (saved && saved.length === state.length) {
-      saved.forEach((s, k) => { state[k] = { ...state[k], ...s }; });
-    }
-  } catch (e) {}
-
-  grid.classList.add('editing');
-  photos.forEach((el, k) => {
-    const grip = document.createElement('i');
-    grip.className = 'grip';
-    el.appendChild(grip);
-    el.querySelector('img').draggable = false;
-    apply(el, state[k]);
-  });
-
-  // Shade empty cells (red) and doubled-up cells (orange).
-  let marks = [];
-  function refresh() {
-    marks.forEach(m => m.remove());
-    marks = [];
-    const used = Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
-
-    state.forEach(s => {
-      for (let r = s.r; r < s.r + s.rs; r++) {
-        for (let c = s.c; c < s.c + s.cs; c++) {
-          used[r - 1][c - 1]++;
-        }
-      }
-    });
-
-    let gaps = 0, overlaps = 0;
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        const n = used[r][c];
-        if (n === 1) continue;
-
-        const mark = document.createElement('div');
-        mark.className = 'cellmark ' + (n === 0 ? 'gap' : 'over');
-        mark.style.gridArea = (r + 1) + ' / ' + (c + 1) + ' / ' + (r + 2) + ' / ' + (c + 2);
-        grid.appendChild(mark);
-        marks.push(mark);
-
-        if (n === 0) gaps++;
-        else overlaps++;
-      }
-    }
-
-    stat.textContent = (gaps || overlaps)
-      ? gaps + ' empty, ' + overlaps + ' overlapping'
-      : 'No gaps or overlaps';
-    stat.style.color = (gaps || overlaps) ? '#ffb46b' : '#7dffa8';
-
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    } catch (e) {}
-  }
-
-  refresh();
-
-  let drag = null;
-
-  grid.addEventListener('pointerdown', e => {
-    const el = e.target.closest('.ph');
-    if (!el) return;
-
-    const k = photos.indexOf(el);
-    const img = e.target.closest('img');
-
-    // Alt/Option-drag an image to adjust its crop within the frame.
-    if (img && e.altKey) {
-      const rect = img.getBoundingClientRect();
-      drag = {
-        mode: 'image',
-        k,
-        el,
-        img,
-        startX: e.clientX,
-        startY: e.clientY,
-        width: rect.width,
-        height: rect.height,
-        x: state[k].x,
-        y: state[k].y
+      const apply = (el, s) => {
+        el.style.gridArea = s.r + ' / ' + s.c + ' / ' + (s.r + s.rs) + ' / ' + (s.c + s.cs);
+        el.style.setProperty('--img-x', s.x + '%');
+        el.style.setProperty('--img-y', s.y + '%');
       };
-      el.classList.add('drag');
-      el.setPointerCapture(e.pointerId);
-      e.preventDefault();
-      return;
-    }
 
-    const rect = grid.getBoundingClientRect();
-    const cw = rect.width / COLS;
-    const ch = rect.height / ROWS;
-    const cx = Math.floor((e.clientX - rect.left) / cw);
-    const cy = Math.floor((e.clientY - rect.top) / ch);
+      const state = photos.map(el => {
+        const m = el.style.gridArea.split('/').map(n => parseInt(n, 10));
+        return { r: m[0], c: m[1], rs: m[2] - m[0], cs: m[3] - m[1],
+          x: parseFloat(el.style.getPropertyValue('--img-x')) || 50,
+          y: parseFloat(el.style.getPropertyValue('--img-y')) || 50 };
+      });
 
-    drag = {
-      mode: 'frame',
-      k,
-      el,
-      rect,
-      cw,
-      ch,
-      resize: e.target.classList.contains('grip'),
-      dc: cx - (state[k].c - 1),
-      dr: cy - (state[k].r - 1)
-    };
-
-    el.classList.add('drag');
-    el.setPointerCapture(e.pointerId);
-    e.preventDefault();
-  });
-
-  grid.addEventListener('pointermove', e => {
-    if (!drag) return;
-
-    const s = state[drag.k];
-
-    if (drag.mode === 'image') {
-      s.x = Math.max(0, Math.min(100,
-        drag.x - (e.clientX - drag.startX) / drag.width * 100));
-      s.y = Math.max(0, Math.min(100,
-        drag.y - (e.clientY - drag.startY) / drag.height * 100));
-      apply(drag.el, s);
-      refresh();
-      return;
-    }
-
-    const cx = Math.floor((e.clientX - drag.rect.left) / drag.cw);
-    const cy = Math.floor((e.clientY - drag.rect.top) / drag.ch);
-
-    if (drag.resize) {
-      s.cs = Math.max(1, Math.min(COLS - s.c + 1, cx - (s.c - 1) + 1));
-      s.rs = Math.max(1, Math.min(ROWS - s.r + 1, cy - (s.r - 1) + 1));
-    } else {
-      s.c = Math.max(1, Math.min(COLS - s.cs + 1, cx - drag.dc + 1));
-      s.r = Math.max(1, Math.min(ROWS - s.rs + 1, cy - drag.dr + 1));
-    }
-
-    apply(drag.el, s);
-    refresh();
-  });
-
-  const endDrag = () => {
-    if (drag) {
-      drag.el.classList.remove('drag');
-      drag = null;
-    }
-  };
-
-  grid.addEventListener('pointerup', endDrag);
-  grid.addEventListener('pointercancel', endDrag);
-
-  bar.addEventListener('click', e => {
-    const action = e.target.dataset.a;
-
-    if (action === 'copy') {
-      const code = photos.map((el, k) => {
-  const img = el.querySelector('img');
-  const s = state[k];
-  return '    <div class="ph" style="grid-area: ' + el.style.gridArea +
-    '; --img-x: ' + s.x + '%; --img-y: ' + s.y + '%">' +
-    '<img src="' + img.getAttribute('src') + '" alt=""></div>';
-}).join('\n');
-
-
-      const done = () => alert('Layout copied. In content.html, replace the photo lines inside the collage block with it.');
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(
-          done,
-          () => window.prompt('Copy this layout', code)
-        );
-      } else {
-        window.prompt('Copy this layout', code);
-      }
-    } else if (action === 'reset') {
       try {
-        localStorage.removeItem(KEY);
-      } catch (err) {}
-      location.reload();
-    } else if (action === 'exit') {
-      location.href = location.pathname;
-    }
-  });
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && saved.length === state.length) saved.forEach((s, k) => { state[k] = { ...state[k], ...s }; });
+      } catch (e) {}
 
-  grid.scrollIntoView();
-})();
+      grid.classList.add('editing');
+      photos.forEach((el, k) => {
+        const grip = document.createElement('i');
+        grip.className = 'grip';
+        el.appendChild(grip);
+        el.querySelector('img').draggable = false;
+        apply(el, state[k]);
+      });
 
+      // Shade empty cells (red) and doubled-up cells (orange).
+      let marks = [];
+      function refresh() {
+        marks.forEach(m => m.remove());
+        marks = [];
+        const used = Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
+        state.forEach(s => {
+          for (let r = s.r; r < s.r + s.rs; r++) for (let c = s.c; c < s.c + s.cs; c++) used[r - 1][c - 1]++;
+        });
+        let gaps = 0, overlaps = 0;
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const n = used[r][c];
+            if (n === 1) continue;
+            const mark = document.createElement('div');
+            mark.className = 'cellmark ' + (n === 0 ? 'gap' : 'over');
+            mark.style.gridArea = (r + 1) + ' / ' + (c + 1) + ' / ' + (r + 2) + ' / ' + (c + 2);
+            grid.appendChild(mark);
+            marks.push(mark);
+            if (n === 0) gaps++; else overlaps++;
+          }
+        }
+        stat.textContent = (gaps || overlaps) ? gaps + ' empty, ' + overlaps + ' overlapping' : 'No gaps or overlaps';
+        stat.style.color = (gaps || overlaps) ? '#ffb46b' : '#7dffa8';
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      refresh();
+
+      let drag = null;
+      grid.addEventListener('pointerdown', e => {
+        const el = e.target.closest('.ph');
+        if (!el) return;
+        const k = photos.indexOf(el);
+        const img = e.target.closest('img');
+
+        // Alt/Option-drag an image to adjust its crop within the frame.
+        if (img && e.altKey) {
+          const r = img.getBoundingClientRect();
+          drag = { mode: 'image', k, el, img, startX: e.clientX, startY: e.clientY, width: r.width, height: r.height, x: state[k].x, y: state[k].y };
+          el.classList.add('drag');
+          el.setPointerCapture(e.pointerId);
+          e.preventDefault();
+          return;
+        }
+
+        const rect = grid.getBoundingClientRect();
+        const cw = rect.width / COLS, ch = rect.height / ROWS;
+        const cx = Math.floor((e.clientX - rect.left) / cw), cy = Math.floor((e.clientY - rect.top) / ch);
+        drag = { mode: 'frame', k, el, rect, cw, ch, resize: e.target.classList.contains('grip'), dc: cx - (state[k].c - 1), dr: cy - (state[k].r - 1) };
+        el.classList.add('drag');
+        el.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+
+      grid.addEventListener('pointermove', e => {
+        if (!drag) return;
+        const s = state[drag.k];
+        if (drag.mode === 'image') {
+          s.x = Math.max(0, Math.min(100, drag.x - (e.clientX - drag.startX) / drag.width * 100));
+          s.y = Math.max(0, Math.min(100, drag.y - (e.clientY - drag.startY) / drag.height * 100));
+          apply(drag.el, s);
+          refresh();
+          return;
+        }
+        const cx = Math.floor((e.clientX - drag.rect.left) / drag.cw), cy = Math.floor((e.clientY - drag.rect.top) / drag.ch);
+        if (drag.resize) {
+          s.cs = Math.max(1, Math.min(COLS - s.c + 1, cx - (s.c - 1) + 1));
+          s.rs = Math.max(1, Math.min(ROWS - s.r + 1, cy - (s.r - 1) + 1));
+        } else {
+          s.c = Math.max(1, Math.min(COLS - s.cs + 1, cx - drag.dc + 1));
+          s.r = Math.max(1, Math.min(ROWS - s.rs + 1, cy - drag.dr + 1));
+        }
+        apply(drag.el, s);
+        refresh();
+      });
+
+      const endDrag = () => { if (drag) { drag.el.classList.remove('drag'); drag = null; } };
+      grid.addEventListener('pointerup', endDrag);
+      grid.addEventListener('pointercancel', endDrag);
+
+      bar.addEventListener('click', e => {
+        const action = e.target.dataset.a;
+        if (action === 'copy') {
+          const code = photos.map((el, k) => {
+            const img = el.querySelector('img'), s = state[k];
+            return '    <div class="ph" style="grid-area: ' + el.style.gridArea + '; --img-x: ' + s.x + '%; --img-y: ' + s.y + '%">' +
+              '<img src="' + img.getAttribute('src') + '" alt=""></div>';
+          }).join('\n');
+          const done = () => alert('Layout copied. In content.html, replace the photo lines inside the collage block with it.');
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, () => window.prompt('Copy this layout', code));
+          else window.prompt('Copy this layout', code);
+        } else if (action === 'reset') {
+          try { localStorage.removeItem(KEY); } catch (err) {}
+          location.reload();
+        } else if (action === 'exit') {
+          location.href = location.pathname;
+        }
+      });
+
+      grid.scrollIntoView();
+    })();
   </script>
 </body>
 </html>
