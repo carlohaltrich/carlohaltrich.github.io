@@ -62,10 +62,14 @@ const HEADER_PADDING = "1.5rem 2rem";   // space around the header (top/bottom, 
       text-decoration: none;
     }
     .site-contact.right { margin-left: auto; }
+
+    .mobile-break { display: none; }
+
     @media (max-width: 700px) {
       .site-header { padding: 0.9rem 1rem; gap: 0.8rem; }
       .site-title { font-size: 1.3rem; }
       .site-contact { font-size: 1rem; padding: 0.3rem 0.7rem; }
+      .mobile-break { display: block; }
     }
   `;
   document.head.appendChild(style);
@@ -76,7 +80,7 @@ const HEADER_PADDING = "1.5rem 2rem";   // space around the header (top/bottom, 
   const title = document.createElement("a");
   title.className = "site-title";
   title.href = HOME_LINK;
-  title.textContent = SITE_TITLE;
+  title.innerHTML = 'carlo<br class="mobile-break">haltrich';
 
   const contact = document.createElement("a");
   contact.className = "site-contact" + (CONTACT_POSITION === "right" ? " right" : "");
