@@ -64,8 +64,8 @@ const HEADER_PADDING = "1.5rem 2rem";   // space around the header (top/bottom, 
     .site-contact.right { margin-left: auto; }
     @media (max-width: 700px) {
       .site-header { padding: 0.9rem 1rem; gap: 0.8rem; }
-      .site-title { font-size: 1.05rem; }
-      .site-contact { font-size: 0.8rem; padding: 0.3rem 0.7rem; }
+      .site-title { font-size: 1.3rem; }
+      .site-contact { font-size: 1rem; padding: 0.3rem 0.7rem; }
     }
   `;
   document.head.appendChild(style);
