@@ -26,7 +26,22 @@ const HEADER_PADDING = "1.5rem 2rem";   // space around the header (top/bottom, 
       gap: 1.75rem;
       font-family: "obviously-variable", Helvetica, Arial, sans-serif;
       pointer-events: none;   /* header floats over the page without blocking it */
-    }
+      isolation: isolate;
+    }   
+    .site-header::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 18rem;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.38) 0%,
+        rgba(0, 0, 0, 0.22) 45%,
+        rgba(0, 0, 0, 0) 100%
+      );
+}
     .site-header a {
       pointer-events: auto;   /* but the links themselves are clickable */
       color: ${TITLE_COLOR};
@@ -67,6 +82,7 @@ const HEADER_PADDING = "1.5rem 2rem";   // space around the header (top/bottom, 
 
     @media (max-width: 700px) {
       .site-header { padding: 0.9rem 1rem; gap: 0.8rem; }
+      .site-header::before { height: 13rem; }
       .site-title { font-size: 1.8rem !important; }
       .site-contact { font-size: 1rem; padding: 0.3rem 0.7rem; }
       .mobile-break { display: block; }
