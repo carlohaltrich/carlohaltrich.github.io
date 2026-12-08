@@ -32,7 +32,7 @@ const HEADER_PADDING = "1.5rem 2rem";   // space around the header (top/bottom, 
       content: "";
       position: fixed;
       inset: 0 0 auto;
-      height: 1rem;
+      height: 10rem;
       z-index: -1;
       pointer-events: none;
       background: linear-gradient(
