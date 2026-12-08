@@ -37,10 +37,11 @@ const HEADER_PADDING = "1.5rem 2rem";   // space around the header (top/bottom, 
       pointer-events: none;
       background: linear-gradient(
         to bottom,
-        rgba(0, 0, 0, 0.8) 0%,
-        rgba(0, 0, 0, 0.5) 45%,
-        rgba(0, 0, 0, 0.1) 85%,
-        rgba(0, 0, 0, 0) 100%
+         rgba(0, 0, 0, 0.38) 0%,
+         rgba(0, 0, 0, 0.22) 35%,
+         rgba(0, 0, 0, 0.08) 70%,
+         rgba(0, 0, 0, 0.02) 90%,
+         rgba(0, 0, 0, 0) 100%
       );
     }
     .site-header a {
