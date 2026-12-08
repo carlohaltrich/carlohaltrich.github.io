@@ -39,6 +39,7 @@ const HEADER_PADDING = "1.5rem 2rem";   // space around the header (top/bottom, 
         to bottom,
         rgba(0, 0, 0, 0.8) 0%,
         rgba(0, 0, 0, 0.5) 45%,
+        rgba(0, 0, 0, 0.1) 85%,
         rgba(0, 0, 0, 0) 100%
       );
     }
